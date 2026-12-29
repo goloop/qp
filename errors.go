@@ -16,7 +16,7 @@ var (
 	// target type (for example "abc" as an int).
 	ErrInvalid = errors.New("qp: invalid value")
 
-	// ErrNotAllowed means the value parsed but failed validation — it fell
+	// ErrNotAllowed means the value parsed but failed validation - it fell
 	// outside the configured range and was not in the allowed set.
 	ErrNotAllowed = errors.New("qp: value not allowed")
 

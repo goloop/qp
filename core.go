@@ -38,7 +38,7 @@ func getScalar[T any](
 		return r
 	}
 	// Clamp (when set) folds the value into range before validation, so a
-	// clamped reader never rejects a parseable value — it returns the bound.
+	// clamped reader never rejects a parseable value - it returns the bound.
 	value = c.clamp(value)
 	if !c.valid(value) {
 		r.Error = notAllowedErr(key, data[0])
@@ -79,7 +79,7 @@ func getSlice[T any](
 		// ("?ids=") or a key whose value slice is empty (possible via From with
 		// a hand-built url.Values). Both match the scalar engine and Query.Empty.
 		// Note: a leading empty value among several ("?ids=&ids=5") is NOT
-		// treated as empty here — it flows into the loop below so the
+		// treated as empty here - it flows into the loop below so the
 		// non-empty values survive, per the documented normalisation.
 		r.Empty = true
 		return r

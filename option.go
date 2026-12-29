@@ -119,8 +119,8 @@ func Default[T any](v T) Option[T] {
 // an open-ended lower bound.
 //
 // Note the open end: Min(1) floors the value but does not cap it, so a parsed
-// value can still be arbitrarily large. When the value then feeds arithmetic —
-// a page number multiplied into a SQL OFFSET, say — that unbounded top can
+// value can still be arbitrarily large. When the value then feeds arithmetic -
+// a page number multiplied into a SQL OFFSET, say - that unbounded top can
 // overflow. For a bounded range use Between; to fold an out-of-range value to
 // the nearest bound instead of rejecting it, use Clamp.
 func Min[T cmp.Ordered](v T) Option[T] {
@@ -160,9 +160,9 @@ func Between[T cmp.Ordered](lo, hi T) Option[T] {
 }
 
 // Clamp folds an out-of-range value into the inclusive range [lo, hi] instead
-// of rejecting it. Where Min/Max/Between reject a value outside the range — so
+// of rejecting it. Where Min/Max/Between reject a value outside the range - so
 // ?page=999999999 with Between(1, N) falls back to the default, and Min(1)
-// alone leaves the value unbounded above — Clamp keeps the value usable: it
+// alone leaves the value unbounded above - Clamp keeps the value usable: it
 // returns the nearest bound. For a page number that means the last page rather
 // than a fallback or an overflow, which is almost always what a paginated
 // endpoint wants. The bounds are swapped automatically when lo > hi.
@@ -185,7 +185,7 @@ func Clamp[T cmp.Ordered](lo, hi T) Option[T] {
 // the primary way to validate against a list of allowed values.
 //
 // An explicitly empty OneOf() rejects every value (an empty allowed set means
-// "nothing is allowed", not "no constraint") — pass no OneOf option at all to
+// "nothing is allowed", not "no constraint") - pass no OneOf option at all to
 // skip set validation.
 func OneOf[T comparable](vs ...T) Option[T] {
 	return func(c *config[T]) {

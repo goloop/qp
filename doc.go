@@ -46,8 +46,8 @@
 //	qp.OneOf(a, b, c)    // allowed set (the way to validate strings)
 //
 // An option's type is inferred from its argument, so it must match the reader.
-// With a float reader, use float literals — qp.Float("x", qp.Between(0.0, 1.0)),
-// not qp.Between(0, 1) (which infers int) — or write qp.Between[float64](0, 1).
+// With a float reader, use float literals - qp.Float("x", qp.Between(0.0, 1.0)),
+// not qp.Between(0, 1) (which infers int) - or write qp.Between[float64](0, 1).
 //
 // Slice options:
 //
@@ -65,7 +65,7 @@
 //
 // Value is always safe to use. When a present, non-empty parameter fails to
 // parse or violates a constraint, Value falls back to the default and Error
-// explains why — the failure is reported, never silently masked:
+// explains why - the failure is reported, never silently masked:
 //
 //	r := qp.ParseInt(u, "age", qp.Default(18), qp.Between(18, 65))
 //	// "?age=99": r.Value == 18, r.Error != nil
@@ -108,7 +108,7 @@
 //
 // # Example: optional SQL filters
 //
-// Pull methods make optional filters concise — a nil pointer means "not
+// Pull methods make optional filters concise - a nil pointer means "not
 // supplied", so only the parameters actually present enter the WHERE clause:
 //
 //	q := qp.New(r.URL)

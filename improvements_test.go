@@ -63,7 +63,7 @@ func TestFromEmptyValueSliceIsEmpty(t *testing.T) {
 }
 
 // TestEmptyOneOfRejectsAll guards BUG-02: an explicitly empty allowed set means
-// "nothing is allowed", so every value is rejected — a dynamically-empty
+// "nothing is allowed", so every value is rejected - a dynamically-empty
 // OneOf(allowed...) must not silently disable validation.
 func TestEmptyOneOfRejectsAll(t *testing.T) {
 	var noStrings []string

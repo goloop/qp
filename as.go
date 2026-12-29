@@ -2,12 +2,12 @@ package qp
 
 // ParseAs reads a parameter of an arbitrary type T using a caller-supplied
 // parse function, returning the full Result. It is the generic escape hatch
-// behind the built-in readers — use it for types the package does not cover
+// behind the built-in readers - use it for types the package does not cover
 // (enums, net/netip addresses, custom value types). Methods cannot take type
 // parameters in Go, so the As family is a set of free functions that take the
 // Query explicitly.
 //
-// The options (Default, OneOf, and — for ordered T — Min/Max/Between) apply
+// The options (Default, OneOf, and - for ordered T - Min/Max/Between) apply
 // exactly as they do for the built-in readers.
 //
 // Example usage:

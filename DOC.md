@@ -1,4 +1,4 @@
-# qp — reference
+# qp - reference
 
 The full reference for the `qp` package: the mental model, the `Query` holder,
 the four method families, options, the validation contract, custom types,
@@ -71,8 +71,8 @@ form offers four ways to read a parameter, differing only in the return shape:
 | Family | Example | Returns |
 |--------|---------|---------|
 | Bare   | `q.Int("age", qp.Default(18))` | the value (default on absent/invalid) |
-| Get    | `q.GetInt("age")`              | `(value, ok)` — `ok=false` on absent/invalid |
-| Pull   | `q.PullInt("age")`             | `*value` — `nil` if absent |
+| Get    | `q.GetInt("age")`              | `(value, ok)` - `ok=false` on absent/invalid |
+| Pull   | `q.PullInt("age")`             | `*value` - `nil` if absent |
 | Parse  | `q.ParseInt("age")`            | full `*Result` with flags and error |
 
 Pick by what the caller needs: the bare form for "just give me a usable value",
@@ -121,7 +121,7 @@ type and is the idiomatic way to validate strings against an allowed set.
 
 `Value` is always safe to use. When a **present, non-empty** parameter fails to
 parse or violates a constraint, `Value` falls back to the default and `Error`
-explains why — the failure is reported, never silently masked:
+explains why - the failure is reported, never silently masked:
 
 ```go
 r := qp.ParseInt(u, "age", qp.Default(18), qp.Between(18, 65))
@@ -129,7 +129,7 @@ r := qp.ParseInt(u, "age", qp.Default(18), qp.Between(18, 65))
 // GetInt would return (18, false); PullInt a pointer to 18.
 ```
 
-An **absent** or **present-but-empty** parameter is not an error — it simply
+An **absent** or **present-but-empty** parameter is not an error - it simply
 yields the default, and `Error` stays `nil`. Use the presence helpers to tell
 those apart.
 
@@ -230,7 +230,7 @@ query is decoded once.
 and read every parameter from it, rather than calling top-level functions
 repeatedly.
 
-**Optional SQL filters.** `Pull` methods make optional filters concise — a
+**Optional SQL filters.** `Pull` methods make optional filters concise - a
 `nil` pointer means "not supplied", so only present parameters enter the `WHERE`
 clause:
 

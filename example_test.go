@@ -9,7 +9,7 @@ import (
 )
 
 // ExampleNew shows the holder reading several parameters from one decoded query
-// — the typical pagination/listing case.
+// - the typical pagination/listing case.
 func ExampleNew() {
 	u, _ := url.Parse("http://x/?page=2&limit=50&sort=name&tag=go,web")
 
@@ -95,7 +95,7 @@ func ExampleOneOf() {
 }
 
 // ExampleGetAs shows reading a type the package does not handle natively via a
-// caller-supplied parser — here time.Duration.
+// caller-supplied parser - here time.Duration.
 func ExampleGetAs() {
 	u, _ := url.Parse("http://x/?ttl=1.5h")
 

@@ -10,7 +10,7 @@ import (
 // Value is always safe to use: on a missing, empty, or invalid parameter it
 // equals the configured default (or the zero value of T when no default is
 // set). Error is non-nil only when the parameter was present and non-empty but
-// could not be parsed or failed validation — in that case Value still holds the
+// could not be parsed or failed validation - in that case Value still holds the
 // default, while Error explains why the input was rejected.
 //
 // The combination of flags distinguishes every state:

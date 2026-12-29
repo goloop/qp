@@ -5,8 +5,8 @@ import (
 	"testing"
 )
 
-// TestAllScalarFamilies exercises every scalar family method — bare, Get, Pull,
-// Parse — through both the holder and the top-level shortcut, for all four
+// TestAllScalarFamilies exercises every scalar family method - bare, Get, Pull,
+// Parse - through both the holder and the top-level shortcut, for all four
 // types. Beyond coverage, it asserts that each surface reports the same value,
 // so the thin wrappers can never silently diverge from the engine.
 func TestAllScalarFamilies(t *testing.T) {
@@ -170,7 +170,7 @@ func TestAllSliceFamilies(t *testing.T) {
 }
 
 // TestAllPullAbsentReturnsNil checks that every Pull family returns nil for an
-// absent parameter — the "this filter was not supplied" signal — across all
+// absent parameter - the "this filter was not supplied" signal - across all
 // types and both scalar and slice forms.
 func TestAllPullAbsentReturnsNil(t *testing.T) {
 	q := New(mustURL(t, "other=1"))

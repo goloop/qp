@@ -2,7 +2,7 @@
 
 # qp
 
-`qp` reads URL query parameters into typed Go values — with optional defaulting
+`qp` reads URL query parameters into typed Go values - with optional defaulting
 and validation, and without panicking on malformed input.
 
 Instead of the manual `r.URL.Query().Get("age")` + `strconv.Atoi` +
@@ -14,7 +14,7 @@ falls back to the default and is *reported* via an error, never silently masked.
 
 - Read into `int`, `float64`, `string`, `bool`, `time.Duration`, `time.Time`,
   and their slices.
-- Defaulting and validation via composable options — `Default`, `Min`, `Max`,
+- Defaulting and validation via composable options - `Default`, `Min`, `Max`,
   `Between`, `OneOf`, plus per-element `Each` for slices.
 - Both `?ids=1,2,3` and `?ids=1&ids=2&ids=3` (and mixtures) handled the same way.
 - Boolean forms: `true/false`, `yes/no`, `on/off`, `1/0` (case-insensitive).
