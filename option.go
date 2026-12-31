@@ -41,13 +41,16 @@ type config[T any] struct {
 // newConfig folds the given options into a config.
 func newConfig[T any](opts []Option[T]) config[T] {
 	var c config[T]
+	c.apply(opts)
+	return c
+}
+
+func (c *config[T]) apply(opts []Option[T]) {
 	for _, o := range opts {
 		if o != nil {
-			o(&c)
+			o(c)
 		}
 	}
-
-	return c
 }
 
 // clamp folds v into [clampLo, clampHi] when Clamp was set, and returns v

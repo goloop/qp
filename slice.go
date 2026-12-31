@@ -61,13 +61,14 @@ func Fallback[T any](v []T) SliceOption[T] {
 // Each applies scalar options to every element of the slice. It is the way to
 // validate slice elements against a range or an allowed set; a single invalid
 // element rejects the whole slice (Error is set, Value becomes the fallback).
+// Multiple Each calls apply their options in order, as if passed to one Each.
 //
 // Example usage:
 //
 //	ids := q.IntSlice("ids", qp.Each(qp.Between(1, 100)))
 func Each[T any](opts ...Option[T]) SliceOption[T] {
 	return func(sc *sliceConfig[T]) {
-		sc.each = newConfig(opts)
+		sc.each.apply(opts)
 	}
 }
 

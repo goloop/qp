@@ -117,6 +117,25 @@ func TestSliceEachValidation(t *testing.T) {
 	}
 }
 
+// Separate Each calls should apply the same options as a single Each call.
+func TestSliceEachComposition(t *testing.T) {
+	for _, tc := range []struct {
+		query string
+		want  []int
+		ok    bool
+	}{
+		{"ids=1,10", []int{1, 10}, true},
+		{"ids=0,5", []int{7}, false},
+		{"ids=5,11", []int{7}, false},
+	} {
+		got, ok := GetIntSlice(mustURL(t, tc.query), "ids",
+			Each(Min(1)), Each(Max(10)), Fallback([]int{7}))
+		if ok != tc.ok || !reflect.DeepEqual(got, tc.want) {
+			t.Errorf("%q: got (%v, %v), want (%v, %v)", tc.query, got, ok, tc.want, tc.ok)
+		}
+	}
+}
+
 // TestSliceCustomSeparator covers Sep, including a multi-byte separator. The
 // separators are percent-encoded in the raw query so they reach qp as literal
 // characters of the decoded value (a bare ';' would be eaten by net/url).
